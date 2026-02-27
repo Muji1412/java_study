@@ -27,6 +27,12 @@ public class Main {
             System.out.println("2. 특정 위치에 데이터 끼워넣기 (add with index)");
             System.out.println("3. 데이터 삭제 (remove)");
             System.out.println("4. 특정 위치 데이터 조회 (get)");
+            System.out.println("5. 특정 위치 값 변경 (set)");
+            System.out.println("6. 값 포함 여부 확인 (contains)");
+            System.out.println("7. 값의 위치 찾기 (indexOf)");
+            System.out.println("8. 비어있는지 확인 (isEmpty)");
+            System.out.println("9. 전체 삭제 (clear)");
+            System.out.println("10. toString 출력");
             System.out.println("0. 테스트 종료");
             System.out.print("👉 원하는 작업 번호를 입력하세요: ");
 
@@ -57,6 +63,28 @@ public class Main {
                 System.out.print("조회할 인덱스(방 번호)를 입력하세요: ");
                 int idx = scanner.nextInt();
                 System.out.println("🔍 " + idx + "번 인덱스의 값: " + list.get(idx));
+            } else if (choice == 5) {
+                System.out.print("변경할 인덱스(방 번호)를 입력하세요: ");
+                int idx = scanner.nextInt();
+                System.out.print("새로운 값을 입력하세요: ");
+                int val = scanner.nextInt();
+                list.set(idx, val);
+                System.out.println("✅ " + idx + "번 인덱스의 값을 " + val + "로 변경 완료!");
+            } else if (choice == 6) {
+                System.out.print("찾을 값을 입력하세요: ");
+                int val = scanner.nextInt();
+                System.out.println("🔍 " + val + " 포함 여부: " + list.contains(val));
+            } else if (choice == 7) {
+                System.out.print("찾을 값을 입력하세요: ");
+                int val = scanner.nextInt();
+                System.out.println("🔍 " + val + "의 위치: " + list.indexOf(val));
+            } else if (choice == 8) {
+                System.out.println("🔍 비어있는지: " + list.isEmpty());
+            } else if (choice == 9) {
+                list.clear();
+                System.out.println("🗑️ 전체 삭제 완료!");
+            } else if (choice == 10) {
+                System.out.println("📋 toString 결과: " + list.toString());
             } else {
                 System.out.println("❌ 잘못된 번호입니다. 다시 입력해주세요.");
             }

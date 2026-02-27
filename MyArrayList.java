@@ -14,7 +14,11 @@ public class MyArrayList {
     }
 
     private void grow(){
+
+        // 사이즈 키워야할때 2배로 키워주는 알고리즘
         int[] data = this.data;
+        // TODO: this.size*2 대신 this.data.length*2 를 사용해야 안전함
+        //       size가 0일 때 grow()가 호출되면 크기 0짜리 배열이 만들어지는 버그 발생 가능
         this.data = new int[this.size*2];
         for(int i = 0; i < this.size; i++){
             this.data[i] = data[i];
@@ -30,13 +34,14 @@ public class MyArrayList {
     }
 
     public void add(int index, int value) {
-
+        // TODO: 인덱스 유효성 검사 추가 필요
+        //       index < 0 || index > size 이면 IndexOutOfBoundsException 던져야 함
         if(this.size == this.data.length){
             grow();
         }
         // 이러면 기존에 있던 애는 터져버리기때문에 이러면 안됨
         // 뒤에 있는 애들 하나씩 밀어주는게 맞음
-        for (int i = this.size - 1; i > index; i--) {
+        for (int i = this.size; i > index; i--) {
             this.data[i] = this.data[i - 1];
         }
 
@@ -44,6 +49,56 @@ public class MyArrayList {
         this.size++;
     }
 
+    public void set(int index, int value) {
+        // TODO: 인덱스 유효성 검사 추가 필요
+        //       index < 0 || index >= size 이면 IndexOutOfBoundsException 던져야 함
+        int data[] = this.data;
+        data[index] = value;
+    }
+
+    public boolean contains (int value){
+        int data[] = this.data;
+        for (int i = 0; i < this.size; i++){
+            if(data[i] == value) return true;
+        }
+        return false;
+    }
+
+    public int indexOf (int value){
+        int data[] = this.data;
+        for (int i = 0; i < this.size; i++){
+            if(data[i] == value) return i;
+        }
+        return -1;
+    }
+
+    public void clear (){
+        this.data = new int[10];
+        this.size = 0;
+    }
+
+    // TODO: @Override 어노테이션 추가 필요 - Object의 toString()을 오버라이드하고 있으므로
+    public String toString(){
+        if (this.size == 0) return "[]";
+        int data[] = this.data;
+
+        StringBuilder sb = new StringBuilder("[");
+
+        for (int i = 0; i < this.size - 1; i++){
+            sb.append(data[i]);
+            sb.append(", ");
+        }
+        sb.append(data[this.size-1]);
+        sb.append("]");
+
+        String result = sb.toString();
+        
+        return result;
+    }
+
+    // TODO: 반환 타입을 String 대신 int로 변경 필요 - 삭제된 값을 int로 반환하는 것이 일반적인 설계
+    // TODO: 인덱스 유효성 검사 추가 필요
+    //       index < 0 || index >= size 이면 IndexOutOfBoundsException 던져야 함
     public String remove(int index) {
         int removedVal = this.data[index];
         // 삭제시
@@ -59,6 +114,8 @@ public class MyArrayList {
         return stringNum + " 가 삭제되었습니다.";
     }
 
+    // TODO: 인덱스 유효성 검사 추가 필요
+    //       index < 0 || index >= size 이면 IndexOutOfBoundsException 던져야 함
     public int get(int index) {
         return this.data[index];
     }
@@ -67,6 +124,13 @@ public class MyArrayList {
         return this.size;
     }
 
-    
+    public boolean isEmpty() {
+        // if (this.size == 0) {
+        //     return true;
+        // } else {
+        //     return false;
+        // }
+        return this.size == 0;
+    }
 
 }
